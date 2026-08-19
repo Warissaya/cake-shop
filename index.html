@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Bloom Cake | ร้านขนมเค้ก</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root{
+  --pink:#ff7fa7; --pink2:#ffd6e2; --cream:#fffaf5; --brown:#5b3a32;
+  --dark:#2f2020; --white:#fff; --green:#67a67b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Kanit,sans-serif;background:var(--cream);color:var(--dark)}
+button{font-family:inherit;cursor:pointer}
+.navbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid #f1dfe4}
+.nav-inner{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:15px 20px}
+.logo{font-family:"Playfair Display",serif;font-size:27px;color:var(--brown);font-weight:700}
+.logo span{color:var(--pink)}
+.nav-links{display:flex;gap:8px;align-items:center}
+.nav-links button{border:0;background:transparent;padding:10px 15px;border-radius:22px;color:var(--brown);font-size:16px}
+.nav-links button.active,.nav-links button:hover{background:var(--pink2);color:#8f3657}
+.cart-btn{background:var(--brown)!important;color:white!important}
+.badge{background:var(--pink);border-radius:20px;padding:2px 8px;margin-left:4px;font-size:12px}
+
+.page{display:none;min-height:calc(100vh - 75px)}
+.page.active{display:block}
+.hero{max-width:1150px;margin:auto;padding:70px 20px 45px;display:grid;grid-template-columns:1.05fr .95fr;gap:35px;align-items:center}
+.hero h1{font-family:"Playfair Display",serif;font-size:58px;line-height:1.08;margin:0 0 18px;color:var(--brown)}
+.hero h1 span{color:var(--pink)}
+.hero p{font-size:19px;line-height:1.8;color:#765b55;max-width:620px}
+.btn{border:0;border-radius:30px;padding:13px 22px;font-size:16px;font-weight:600;transition:.2s}
+.btn-primary{background:var(--pink);color:#fff;box-shadow:0 8px 20px #ff7fa744}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-light{background:#fff;color:var(--brown);border:1px solid #ead7db;margin-left:8px}
+.cake-hero{min-height:350px;border-radius:40px;background:linear-gradient(145deg,#ffe8ef,#fff);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 20px 50px #7b4d531c}
+.big-cake{font-size:170px;filter:drop-shadow(0 15px 12px #6b3c3c22);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+.section{max-width:1150px;margin:auto;padding:30px 20px 70px}
+.section-title{text-align:center;margin-bottom:28px}
+.section-title h2{font-family:"Playfair Display",serif;color:var(--brown);font-size:36px;margin:0 0 7px}
+.section-title p{color:#8c716b;margin:0}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feature{background:#fff;border:1px solid #f1e1e4;border-radius:22px;padding:25px;text-align:center}
+.feature .icon{font-size:42px}.feature h3{margin:10px 0 5px;color:var(--brown)}.feature p{color:#876e68;margin:0}
+
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border-radius:24px;overflow:hidden;border:1px solid #f0e0e4;box-shadow:0 8px 25px #6a40400d}
+.product-art{height:180px;display:flex;align-items:center;justify-content:center;font-size:100px;background:linear-gradient(135deg,#fff1f5,#fffaf4)}
+.card-body{padding:20px}
+.card h3{margin:0 0 6px;color:var(--brown);font-size:20px}.desc{color:#8b706b;font-size:14px;min-height:42px}
+.price{font-size:21px;color:#d54e7b;font-weight:700;margin:10px 0}
+.card .btn{width:100%}
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:25px}
+.filter{border:1px solid #e7d3d8;background:white;color:var(--brown);padding:8px 17px;border-radius:20px}
+.filter.active{background:var(--brown);color:white}
+
+.checkout-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:25px}
+.panel{background:white;border:1px solid #f0e0e4;border-radius:25px;padding:25px}
+.panel h2{margin-top:0;color:var(--brown)}
+.cart-item{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid #f1e5e7}
+.qty{display:flex;gap:8px;align-items:center}.qty button{border:0;width:30px;height:30px;border-radius:50%;background:var(--pink2);color:#8f3657}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:700;padding-top:18px}
+.discount{margin-top:15px;padding:15px;border-radius:15px;background:#f1faf3;color:#477154}
+input,select{width:100%;padding:12px;border:1px solid #eadadd;border-radius:12px;margin:7px 0 13px;font-family:inherit}
+.empty{text-align:center;color:#917975;padding:35px}
+
+.math-box{margin-top:25px;background:#fff7fa;border:1px dashed #efa5b9;border-radius:20px;padding:18px;color:#6d4c53}
+.math-box b{color:#b23e62}
+
+.footer{background:var(--brown);color:#fff;padding:35px 20px;text-align:center}
+.footer p{opacity:.8;margin:5px}
+
+.toast{position:fixed;right:20px;bottom:20px;background:var(--brown);color:#fff;padding:14px 20px;border-radius:14px;box-shadow:0 10px 30px #0003;transform:translateY(100px);opacity:0;transition:.3s;z-index:50}
+.toast.show{transform:translateY(0);opacity:1}
+
+@media(max-width:800px){
+  .hero{grid-template-columns:1fr;padding-top:40px}.hero h1{font-size:43px}
+  .features,.products,.checkout-grid{grid-template-columns:1fr}
+  .nav-inner{flex-direction:column;gap:8px}.nav-links{flex-wrap:wrap;justify-content:center}
+  .nav-links button{padding:7px 10px;font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <div class="logo">Sweet <span>Bloom</span> Cake</div>
+    <nav class="nav-links">
+      <button class="nav active" data-page="home">หน้าแรก</button>
+      <button class="nav" data-page="products">เมนูเค้ก</button>
+      <button class="nav" data-page="checkout">ตะกร้า <span class="badge" id="cartCount">0</span></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="home" class="page active">
+  <div class="hero">
+    <div>
+      <p style="color:#d54e7b;font-weight:600">BAKED WITH LOVE ♡</p>
+      <h1>เค้กแสนอร่อย<br><span>สำหรับทุกช่วงเวลา</span></h1>
+      <p>Sweet Bloom Cake ร้านเค้กออนไลน์ที่ตั้งใจทำขนมสดใหม่ทุกวัน มีทั้งเค้กวันเกิด เค้กช็อกโกแลต และเมนูหวาน ๆ สำหรับคนพิเศษ</p>
+      <button class="btn btn-primary" onclick="showPage('products')">เลือกซื้อเค้ก</button>
+      <button class="btn btn-light" onclick="showPage('checkout')">ดูตะกร้า</button>
+    </div>
+    <div class="cake-hero"><div class="big-cake">🎂</div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><h2>ทำไมต้อง Sweet Bloom?</h2><p>คุณภาพดี ราคาเข้าถึงง่าย และสั่งซื้อได้สะดวก</p></div>
+    <div class="features">
+      <div class="feature"><div class="icon">🍓</div><h3>วัตถุดิบคุณภาพ</h3><p>คัดสรรวัตถุดิบสดใหม่สำหรับทุกเมนู</p></div>
+      <div class="feature"><div class="icon">🎁</div><h3>เหมาะกับทุกโอกาส</h3><p>วันเกิด วันครบรอบ หรือมอบเป็นของขวัญ</p></div>
+      <div class="feature"><div class="icon">🚚</div><h3>สั่งง่าย</h3><p>เลือกเมนู เพิ่มลงตะกร้า และตรวจสอบราคาได้ทันที</p></div>
+    </div>
+
+    <div class="math-box">
+      <b>การประยุกต์ใช้ Discrete Mathematics:</b>
+      เว็บไซต์ใช้ Set เพื่อจัดกลุ่มประเภทสินค้า และใช้ Logic / If-Else เพื่อกรองสินค้า ตรวจสอบโปรโมชั่น และคำนวณคำสั่งซื้อ
+    </div>
+  </div>
+</section>
+
+<section id="products" class="page">
+  <div class="section">
+    <div class="section-title">
+      <h2>เมนูเค้กของเรา</h2><p>เลือกหมวดหมู่เพื่อค้นหาเค้กที่ตรงใจ</p>
+    </div>
+    <div class="filters">
+      <button class="filter active" onclick="setCategory('ทั้งหมด',this)">ทั้งหมด</button>
+      <button class="filter" onclick="setCategory('Birthday',this)">Birthday</button>
+      <button class="filter" onclick="setCategory('Chocolate',this)">Chocolate</button>
+      <button class="filter" onclick="setCategory('Fruit',this)">Fruit</button>
+    </div>
+    <div class="products" id="productGrid"></div>
+  </div>
+</section>
+
+<section id="checkout" class="page">
+  <div class="section">
+    <div class="section-title"><h2>ตะกร้าสินค้า / สรุปคำสั่งซื้อ</h2><p>ตรวจสอบสินค้า ส่วนลด และยอดรวมก่อนสั่งซื้อ</p></div>
+    <div class="checkout-grid">
+      <div class="panel">
+        <h2>🛒 รายการสินค้า</h2>
+        <div id="cartItems"></div>
+      </div>
+      <div class="panel">
+        <h2>📋 สรุปคำสั่งซื้อ</h2>
+        <label>ชื่อผู้สั่งซื้อ</label>
+        <input id="customerName" placeholder="กรอกชื่อ">
+        <label>วิธีรับสินค้า</label>
+        <select id="delivery"><option>รับที่ร้าน</option><option>จัดส่งในพื้นที่</option></select>
+        <div id="discountBox"></div>
+        <div class="total"><span>ยอดรวม</span><span id="grandTotal">฿0</span></div>
+        <button class="btn btn-primary" style="width:100%;margin-top:18px" onclick="placeOrder()">ยืนยันคำสั่งซื้อ</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <p><strong>Sweet Bloom Cake</strong> — ร้านขนมเค้กออนไลน์</p>
+  <p>เว็บไซต์โครงงานตัวอย่าง HTML + CSS + JavaScript + GitHub Pages</p>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const products = [
+  {id:1,name:'Strawberry Birthday Cake',cat:'Birthday',price:590,emoji:'🍓🎂',desc:'เค้กวานิลลานุ่ม ๆ ครีมสดและสตรอว์เบอร์รี'},
+  {id:2,name:'Chocolate Fudge Cake',cat:'Chocolate',price:520,emoji:'🍫🎂',desc:'ช็อกโกแลตเข้มข้น เนื้อนุ่ม ฉ่ำฟัดจ์'},
+  {id:3,name:'Rainbow Party Cake',cat:'Birthday',price:650,emoji:'🌈🎂',desc:'เค้กสีสันสดใส เหมาะสำหรับปาร์ตี้'},
+  {id:4,name:'Blueberry Cream Cake',cat:'Fruit',price:550,emoji:'🫐🍰',desc:'ครีมสดและบลูเบอร์รีรสหวานอมเปรี้ยว'},
+  {id:5,name:'Dark Choco Cake',cat:'Chocolate',price:620,emoji:'🍫🍰',desc:'ดาร์กช็อกโกแลตสำหรับคนชอบรสเข้ม'},
+  {id:6,name:'Mango Fresh Cake',cat:'Fruit',price:580,emoji:'🥭🍰',desc:'มะม่วงหอมหวานกับครีมสดละมุน'}
+];
+
+let cart = JSON.parse(localStorage.getItem('sweetBloomCart') || '{}');
+let category = 'ทั้งหมด';
+
+function money(n){return '฿'+n.toLocaleString('th-TH')}
+function save(){localStorage.setItem('sweetBloomCart',JSON.stringify(cart));updateCartCount()}
+function updateCartCount(){document.getElementById('cartCount').textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  if(id==='checkout') renderCart();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+
+function setCategory(cat,btn){
+  category=cat;
+  document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts();
+}
+
+function renderProducts(){
+  const visible = category==='ทั้งหมด' ? products : products.filter(p=>p.cat===category);
+  document.getElementById('productGrid').innerHTML=visible.map(p=>`
+    <article class="card">
+      <div class="product-art">${p.emoji}</div>
+      <div class="card-body">
+        <h3>${p.name}</h3>
+        <div class="desc">${p.desc}</div>
+        <div class="price">${money(p.price)}</div>
+        <button class="btn btn-primary" onclick="addToCart(${p.id})">เพิ่มลงตะกร้า +</button>
+      </div>
+    </article>`).join('');
+}
+
+function addToCart(id){
+  cart[id]=(cart[id]||0)+1;
+  save(); toast('เพิ่มสินค้าในตะกร้าแล้ว 💗');
+}
+
+function changeQty(id,delta){
+  cart[id]=(cart[id]||0)+delta;
+  if(cart[id]<=0) delete cart[id];
+  save(); renderCart();
+}
+
+function renderCart(){
+  const ids=Object.keys(cart).map(Number);
+  const box=document.getElementById('cartItems');
+  if(!ids.length){
+    box.innerHTML='<div class="empty">ยังไม่มีสินค้าในตะกร้า<br><br><button class="btn btn-primary" onclick="showPage(\\'products\\')">เลือกเค้ก</button></div>';
+  }else{
+    box.innerHTML=ids.map(id=>{
+      const p=products.find(x=>x.id===id), q=cart[id];
+      return `<div class="cart-item">
+        <div><strong>${p.emoji} ${p.name}</strong><br><small>${money(p.price)} × ${q}</small></div>
+        <div class="qty"><button onclick="changeQty(${id},-1)">−</button><b>${q}</b><button onclick="changeQty(${id},1)">+</button></div>
+      </div>`;
+    }).join('');
+  }
+
+  const subtotal=ids.reduce((s,id)=>s+products.find(p=>p.id===id).price*cart[id],0);
+  const discount=subtotal>=1000 ? subtotal*.10 : 0;
+  document.getElementById('discountBox').innerHTML=discount
+    ? `<div class="discount">🎉 โปรโมชั่น: ซื้อครบ ฿1,000 ลด 10%<br>คุณประหยัด ${money(discount)}</div>`
+    : `<div class="discount" style="background:#fff7ef;color:#8b694b">💡 ซื้อครบ ฿1,000 รับส่วนลด 10%</div>`;
+  document.getElementById('grandTotal').textContent=money(subtotal-discount);
+}
+
+function placeOrder(){
+  const name=document.getElementById('customerName').value.trim();
+  const count=Object.values(cart).reduce((a,b)=>a+b,0);
+  if(!name || !count){toast('กรุณากรอกชื่อและเลือกสินค้า');return}
+  cart={};save();renderCart();document.getElementById('customerName').value='';
+  toast('สั่งซื้อสำเร็จ ขอบคุณคุณ '+name+' 💗');
+}
+
+function toast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+renderProducts();updateCartCount();
+</script>
+</body>
+</html>
